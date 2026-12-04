@@ -705,6 +705,8 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
 .body > .seg > h4:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .body > .seg { margin: 0; }
 .nav .sub { border-color: var(--accent); color: var(--accent); }
+/* 04.12.2026: на экране 360 px ряд кнопок был шире экрана на 4 px; кнопки сжимаются */
+@media (max-width: 380px) { .nav { gap: 4px; } .nav button { padding: 6px 6px; letter-spacing: 0.02em; min-width: 0; flex: 0 1 auto; } }
 #sub-pop { position: absolute; z-index: 60; width: 270px; padding: 12px 14px; border: 1px solid var(--rule, #c9bfa8); border-radius: 6px; background: var(--paper, #f4eedd); color: inherit; box-shadow: 0 6px 18px rgba(0,0,0,.12); font: .86rem/1.4 var(--font-ui); }
 #sub-pop p { margin: 0 0 10px; }
 #sub-pop a { display: inline-block; margin-right: 8px; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-weight: 700; }
