@@ -1,10 +1,10 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>_светопроба weekly</title>
-<meta name="description" content="Каким делают вечерний свет дома и в городе: рассеянным, тёплым, приглушённым к ночи, и что о ночном свете говорит наука.">
+<meta name="description" content="Как проектируют и обновляют ночной облик собора, ворот, моста и проспекта и что при этом происходит с животными, которые живут на этих зданиях.">
 <meta property="og:type" content="article"><meta property="og:site_name" content="_светопроба weekly">
-<link rel="alternate" type="application/rss+xml" title="_светопроба weekly" href="https://svetoproba.com/feed.xml"><meta property="og:title" content="_светопроба weekly № 5: Свет долгих вечеров"><meta property="og:description" content="Каким делают вечерний свет дома и в городе: рассеянным, тёплым, приглушённым к ночи, и что о ночном свете говорит наука.">
-<meta property="og:image" content="https://svetoproba.com/cover-2026-11-28.jpg"><meta property="og:url" content="https://svetoproba.com/#2026-11-28">
+<link rel="alternate" type="application/rss+xml" title="_светопроба weekly" href="https://svetoproba.com/feed.xml"><meta property="og:title" content="_светопроба weekly № 6: Ночной облик символа города"><meta property="og:description" content="Как проектируют и обновляют ночной облик собора, ворот, моста и проспекта и что при этом происходит с животными, которые живут на этих зданиях.">
+<meta property="og:image" content="https://svetoproba.com/cover-2026-12-05.jpg"><meta property="og:url" content="https://svetoproba.com/#2026-12-05">
 <meta name="twitter:card" content="summary_large_image">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body><script>document.documentElement.lang = "ru";</script>
@@ -712,6 +712,8 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
 .body > .seg > h4:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .body > .seg { margin: 0; }
 .nav .sub { border-color: var(--accent); color: var(--accent); }
+/* 04.12.2026: на экране 360 px ряд кнопок был шире экрана на 4 px; кнопки сжимаются */
+@media (max-width: 380px) { .nav { gap: 4px; } .nav button { padding: 6px 6px; letter-spacing: 0.02em; min-width: 0; flex: 0 1 auto; } }
 #sub-pop { position: absolute; z-index: 60; width: 270px; padding: 12px 14px; border: 1px solid var(--rule, #c9bfa8); border-radius: 6px; background: var(--paper, #f4eedd); color: inherit; box-shadow: 0 6px 18px rgba(0,0,0,.12); font: .86rem/1.4 var(--font-ui); }
 #sub-pop p { margin: 0 0 10px; }
 #sub-pop a { display: inline-block; margin-right: 8px; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-weight: 700; }
@@ -814,7 +816,7 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
   /* blocks */
   function block(b) {
     if (b.print_only && !PRINT) return "";  // материалы для заполнения полос PDF в веб-версию не идут
-    if (b.anim === "dark-map" || b.anim === "road-adapt" || b.anim === "cs-scale" || b.anim === "mice-w" || b.anim === "flavin-mix" || b.anim === "curve-slider" || b.anim === "compare" || b.anim === "budget" || b.anim === "tabs" || b.anim === "facade-light" || b.anim === "photo-light" || b.anim === "lumen-calc" || b.anim === "cct" || b.anim === "facade-lum") return animHtml(b);
+    if (b.anim === "dark-map" || b.anim === "road-adapt" || b.anim === "cs-scale" || b.anim === "mice-w" || b.anim === "flavin-mix" || b.anim === "curve-slider" || b.anim === "compare" || b.anim === "night-slider" || b.anim === "budget" || b.anim === "tabs" || b.anim === "facade-light" || b.anim === "photo-light" || b.anim === "lumen-calc" || b.anim === "cct" || b.anim === "facade-lum") return animHtml(b);
     /* ссылки с миниатюрами: что внутри видно до нажатия (№ 4, 21.11.2026); без рамок и подложек */
     if (b.links) {
       if (PRINT) return b.links.map(function (l) { return '<p>' + rich("[" + l.title + "](" + l.url + ")") + "</p>"; }).join("");
@@ -1141,6 +1143,12 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
     /* шторка «было и станет» (№ 4, 21.11.2026): два снимка одного вида, граница двигается пальцем, мышью и клавишами */
     if (b.anim === "compare") {
       return '<figure class="fig span anim compare"><p class="fig-t">' + esc(b.title) + '</p><div class="cmp-s" style="position:relative;overflow:hidden;touch-action:pan-y;user-select:none;aspect-ratio:' + (b.ar || 1.5) + '"><img src="' + esc(b.before.src) + '" alt="' + esc(b.before.alt) + '" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div class="cmp-a" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)"><img src="' + esc(b.after.src) + '" alt="' + esc(b.after.alt) + '" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div><div class="cmp-h" style="position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)"><span style="position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;color:#222;font:700 15px/34px var(--font-ui);text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.4)">⇆</span></div><span style="position:absolute;left:10px;top:10px;font:700 .8rem var(--font-ui);color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:3px">' + esc(b.before.label) + '</span><span style="position:absolute;right:10px;top:10px;font:700 .8rem var(--font-ui);color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:3px">' + esc(b.after.label) + '</span></div><input class="cmp-r" type="range" min="0" max="100" value="50" aria-label="Граница между снимками" style="width:100%;margin:8px 0 2px"><figcaption>' + esc(b.caption) + (b.credit ? ' <span class="credit">' + esc(b.credit) + '</span>' : '') + '</figcaption></figure>';
+    }
+    /* ползунок «время ночи»: снимки одного ракурса сменяются наплывом по фазам сценария; кадр без снимка показан тёмным полем с надписью (№ 6, 05.12.2026) */
+    if (b.anim === "night-slider") {
+      var NI = b.items;
+      return '<figure class="fig span anim night-slider" data-items="' + esc(JSON.stringify(NI.map(function (it) { return { label: it.label, text: it.text }; }))) + '"><p class="fig-t">' + esc(b.title) + '</p><div class="ns-s" style="position:relative;overflow:hidden;background:#05070b;aspect-ratio:' + (b.ar || 1.5) + '">' + NI.map(function (it, i) { return it.src ? '<img class="ns-i" data-i="' + i + '" src="' + esc(it.src) + '" alt="' + esc(it.alt || "") + '" draggable="false" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:' + (i ? 0 : 1) + ';transition:opacity .15s linear">' : '<div class="ns-i" data-i="' + i + '" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;background:#05070b;color:#d9d4c7;font:700 1.1rem var(--font-ui);transition:opacity .15s linear">' + esc(it.label) + '</div>'; }).join("") + '<span class="ns-l" style="position:absolute;left:10px;top:10px;font:700 .85rem var(--font-ui);color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:3px"></span></div>' +
+        '<input class="ns-r" type="range" min="0" max="' + ((NI.length - 1) * 100) + '" value="0" step="1" aria-label="Время ночи" style="width:100%;margin:10px 0 2px"><div class="anim-row">' + NI.map(function (it) { return "<span>" + esc(it.tick || "") + "</span>"; }).join("") + '</div><p class="dm-t ns-t"></p><figcaption>' + esc(b.caption) + (b.credit ? ' <span class="credit">' + esc(b.credit) + '</span>' : '') + '</figcaption></figure>';
     }
     /* снимки одного объекта по кнопкам: «сейчас» и «по замыслу» (№ 4, 21.11.2026) */
     if (b.anim === "tabs") {
@@ -1674,6 +1682,12 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
       st.addEventListener("pointermove", function (e) { if (drag) at(e); });
       st.addEventListener("pointerup", function () { drag = false; }); st.addEventListener("pointercancel", function () { drag = false; });
       r.addEventListener("input", function () { set(+r.value); });
+    });
+    main.querySelectorAll(".night-slider").forEach(function (f) {
+      var r = f.querySelector(".ns-r"), ims = [].slice.call(f.querySelectorAll(".ns-i")), l = f.querySelector(".ns-l"), tx = f.querySelector(".ns-t"), items = null;
+      try { items = JSON.parse(f.getAttribute("data-items") || "null"); } catch (e) {}
+      function set() { var v = +r.value / 100, k = Math.round(v); ims.forEach(function (im, i) { var o = Math.max(0, 1 - Math.abs(v - i)); im.style.opacity = o.toFixed(2); }); var it = items && items[k]; if (it) { l.textContent = it.label; tx.textContent = it.text; } }
+      r.addEventListener("input", set); set();
     });
     main.querySelectorAll(".tabs").forEach(function (f) {
       var btns = [].slice.call(f.querySelectorAll(".dm-b button")), vs = [].slice.call(f.querySelectorAll(".tb-v"));
