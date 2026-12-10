@@ -1986,7 +1986,7 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
       show(true);
       // «Читать PDF» (Павел, 27.11.2026): номер открывается в новой вкладке просмотрщиком браузера, а не скачивается;
       // вкладка открывается сразу по нажатию, иначе браузер её блокирует
-      btns.forEach(function (b) { b.onclick = function () { var w = window.open(issue.pdf, "_blank"); if (w) { try { w.opener = null; } catch (e) {} } else window.location.href = issue.pdf; if (statHit("pdf." + issue.date)) statRaw("p." + statNow().d); }; });
+      btns.forEach(function (b) { b.onclick = function () { var u = "/" + issue.pdf.replace(/^\/+/, ""); var w = window.open(u, "_blank"); if (w) { try { w.opener = null; } catch (e) {} } else window.location.href = u; if (statHit("pdf." + issue.date)) statRaw("p." + statNow().d); }; });
       return;
     }
     window.claude.use("downloads").then(function (dl) {
