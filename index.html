@@ -1,10 +1,10 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>_светопроба weekly</title>
-<meta name="description" content="Как проектируют и обновляют ночной облик собора, ворот, моста и проспекта и что при этом происходит с животными, которые живут на этих зданиях.">
+<meta name="description" content="Как свет открывает картину, скульптуру и зал и как сам становится материалом художника.">
 <meta property="og:type" content="article"><meta property="og:site_name" content="_светопроба weekly">
-<link rel="alternate" type="application/rss+xml" title="_светопроба weekly" href="https://svetoproba.com/feed.xml"><meta property="og:title" content="_светопроба weekly № 6: Ночной облик символа города"><meta property="og:description" content="Как проектируют и обновляют ночной облик собора, ворот, моста и проспекта и что при этом происходит с животными, которые живут на этих зданиях.">
-<meta property="og:image" content="https://svetoproba.com/cover-2026-12-05.jpg"><meta property="og:url" content="https://svetoproba.com/#2026-12-05">
+<link rel="alternate" type="application/rss+xml" title="_светопроба weekly" href="https://svetoproba.com/feed.xml"><meta property="og:title" content="_светопроба weekly № 7: Свет искусства и свет как искусство"><meta property="og:description" content="Как свет открывает картину, скульптуру и зал и как сам становится материалом художника.">
+<meta property="og:image" content="https://svetoproba.com/cover-2026-12-12.jpg"><meta property="og:url" content="https://svetoproba.com/#2026-12-12">
 <meta name="twitter:card" content="summary_large_image">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body><script>document.documentElement.lang = "ru";</script>
@@ -599,6 +599,7 @@ figure img, .video .thumb img, .ed-note img { filter: url(#film); }
   .lead .body > .span, .feature .body > .span { margin-top: 36px; margin-bottom: 36px; }
   .lead .body > .stats, .feature .body > .stats { padding-top: 8px; }
   .lead .body h4, .feature .body h4 { break-after: auto; margin-top: 1.8em; }
+  [data-date="2026-12-12"] .body h4 { break-after: avoid !important; }
   .body p { margin-bottom: 1.1em; }
   .lead .body, .feature .body { margin-top: 8px; }
 }
@@ -816,7 +817,7 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
   /* blocks */
   function block(b) {
     if (b.print_only && !PRINT) return "";  // материалы для заполнения полос PDF в веб-версию не идут
-    if (b.anim === "dark-map" || b.anim === "road-adapt" || b.anim === "cs-scale" || b.anim === "mice-w" || b.anim === "flavin-mix" || b.anim === "curve-slider" || b.anim === "compare" || b.anim === "night-slider" || b.anim === "budget" || b.anim === "tabs" || b.anim === "facade-light" || b.anim === "photo-light" || b.anim === "lumen-calc" || b.anim === "cct" || b.anim === "facade-lum") return animHtml(b);
+    if (b.anim === "dark-map" || b.anim === "road-adapt" || b.anim === "cs-scale" || b.anim === "mice-w" || b.anim === "flavin-mix" || b.anim === "curve-slider" || b.anim === "compare" || b.anim === "night-slider" || b.anim === "budget" || b.anim === "tabs" || b.anim === "facade-light" || b.anim === "photo-light" || b.anim === "lumen-calc" || b.anim === "cct" || b.anim === "facade-lum" || b.anim === "picture-light" || b.anim === "neon-turn") return animHtml(b);
     /* ссылки с миниатюрами: что внутри видно до нажатия (№ 4, 21.11.2026); без рамок и подложек */
     if (b.links) {
       if (PRINT) return b.links.map(function (l) { return '<p>' + rich("[" + l.title + "](" + l.url + ")") + "</p>"; }).join("");
@@ -1114,6 +1115,15 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
         '<text class="fd-l" x="400" y="72" fill="#f3e9d6" font-size="22" text-anchor="middle" font-family="sans-serif"></text></svg>' +
         '<label style="display:block;font:700 .95rem var(--font-ui);margin:12px 0 2px">Яркость фасада: <b class="fd-v"></b></label><input class="fd-r" type="range" min="0" max="100" value="62" aria-label="Яркость фасада, кд/м²" style="width:100%">' +
         '<p class="dm-t fd-t" data-cats="' + esc(JSON.stringify(b.cats)) + '"></p><figcaption>' + esc(b.caption) + "</figcaption></figure>";
+    }
+    /* светильник для картины: высота потолка и картины задают расстояние от стены при 30° от вертикали (№ 7, 12.12.2026) */
+    if (b.anim === "picture-light") {
+      var ps = function (c, lab, lo, hi, st, v) { return '<label style="display:block;font:700 .95rem var(--font-ui);margin:12px 0 2px">' + lab + ': <b class="' + c + '-v"></b></label><input class="' + c + '" type="range" min="' + lo + '" max="' + hi + '" step="' + st + '" value="' + v + '" aria-label="' + lab + '" style="width:100%">'; };
+      return '<figure class="fig span anim picture-light"><p class="fig-t">' + esc(b.title) + '</p><svg class="pc-s" viewBox="0 0 800 420" role="img" aria-label="' + esc(b.alt) + '" style="display:block;width:100%;max-width:760px;height:auto;margin:0 auto;background:#1a1d24"></svg>' + ps("pc-h", "Высота потолка", 2.4, 4, 0.05, 2.7) + ps("pc-c", "Высота центра картины", 1.4, 1.8, 0.05, 1.55) + '<p class="dm-t pc-t"></p><figcaption>' + esc(b.caption) + "</figcaption></figure>";
+    }
+    /* неоновый контур поворачивается на угол (№ 7, 12.12.2026) */
+    if (b.anim === "neon-turn") {
+      return '<figure class="fig span anim neon-turn" data-max="' + (+b.max || 9) + '"><p class="fig-t">' + esc(b.title) + '</p><svg viewBox="0 0 ' + (+b.vw || 800) + " " + (+b.vh || 460) + '" role="img" aria-label="' + esc(b.alt) + '" style="display:block;width:100%;max-width:820px;height:auto;margin:0 auto;background:#10131a"><path d="' + esc(b.path) + '" fill="#242936" stroke="#8d8676" stroke-width="3"/><g class="nt-g" data-cx="' + (+b.cx || 400) + '" data-cy="' + (+b.cy || 230) + '"><path d="' + esc(b.neon || b.path) + '" fill="none" stroke="' + esc(b.color || "#ff5a4d") + '" stroke-width="12" opacity=".28"/><path d="' + esc(b.neon || b.path) + '" fill="none" stroke="' + esc(b.color || "#ff5a4d") + '" stroke-width="4"/></g></svg><label style="display:block;font:700 .95rem var(--font-ui);margin:12px 0 2px">Поворот: <b class="nt-v"></b></label><input class="nt-r" type="range" min="0" max="' + (+b.max || 9) + '" step="0.5" value="0" aria-label="Угол поворота, градусов" style="width:100%"><p class="dm-t nt-t" data-a="' + esc(b.text0 || "") + '" data-b="' + esc(b.text1 || "") + '"></p><figcaption>' + esc(b.caption) + "</figcaption></figure>";
     }
     if (b.anim === "flavin-mix") {
       var P0 = b.palette;
@@ -1565,7 +1575,7 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
   var ED = 1;  // редакция оформления: 2 с № 4 (21.11.2026), прошлые номера не переверстываем (Павел, 21.11.2026)
   function render(issue) {
     document.documentElement.style.setProperty("--logo-shadow", issue.logo_shadow || "#4f86d6");
-    ED = issue.date >= "2026-11-21" ? 2 : 1; document.documentElement.setAttribute("data-ed", ED);
+    ED = issue.date >= "2026-11-21" ? 2 : 1; document.documentElement.setAttribute("data-ed", ED); document.documentElement.setAttribute("data-date", issue.date);
     stops.forEach(function (f) { f(); }); stops = [];
     var pages = normalize(issue);
     PAGEOF = {}; pages.forEach(function (q) { q.stories.forEach(function (st) { PAGEOF[st.id] = q.no; }); });
@@ -1682,6 +1692,21 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
       st.addEventListener("pointermove", function (e) { if (drag) at(e); });
       st.addEventListener("pointerup", function () { drag = false; }); st.addEventListener("pointercancel", function () { drag = false; });
       r.addEventListener("input", function () { set(+r.value); });
+    });
+    main.querySelectorAll(".picture-light").forEach(function (f) {
+      var h = f.querySelector(".pc-h"), c = f.querySelector(".pc-c"), sv = f.querySelector(".pc-s"), n = function (v) { return v.toFixed(2).replace(".", ","); };
+      function draw() {
+        var H = +h.value, C = +c.value, d = (H - C) * Math.tan(Math.PI / 6), k = 80, y = function (m) { return 400 - m * k; }, x0 = 250, lx = x0 + d * k, t = 'fill="#e9e1cf" font-size="27" font-family="sans-serif"';
+        sv.innerHTML = '<line x1="' + x0 + '" y1="' + y(H) + '" x2="' + x0 + '" y2="400" stroke="#b9b2a3" stroke-width="5"/><line x1="' + x0 + '" y1="' + y(H) + '" x2="690" y2="' + y(H) + '" stroke="#b9b2a3" stroke-width="5"/><line x1="' + x0 + '" y1="400" x2="690" y2="400" stroke="#b9b2a3" stroke-width="5"/><polygon points="' + lx + "," + y(H) + " " + x0 + "," + y(C + 0.45) + " " + x0 + "," + y(C - 0.45) + '" fill="#ffd98a" opacity=".5"/><rect x="' + (x0 - 2) + '" y="' + y(C + 0.4) + '" width="9" height="' + (0.8 * k) + '" fill="#c08a3e"/><circle cx="' + lx + '" cy="' + (y(H) + 4) + '" r="8" fill="#fff2c4"/><line x1="' + x0 + '" y1="' + (y(H) - 14) + '" x2="' + lx + '" y2="' + (y(H) - 14) + '" stroke="#e9e1cf" stroke-width="2"/><text x="' + (lx + 16) + '" y="' + (y(H) + 50) + '" ' + t + '>угол 30°</text><text x="' + (x0 - 14) + '" y="' + (y(C) + 6) + '" text-anchor="end" ' + t + '>картина</text><text x="' + (x0 + 8) + '" y="' + Math.max(30, y(H) - 24) + '" ' + t + '>' + n(d) + ' м от стены</text>';
+        f.querySelector(".pc-h-v").textContent = n(H) + " м"; f.querySelector(".pc-c-v").textContent = n(C) + " м";
+        f.querySelector(".pc-t").textContent = "Светильник ставят на потолке в " + n(d) + " м от стены: ось луча попадает в центр картины под углом 30° к вертикали.";
+      }
+      h.addEventListener("input", draw); c.addEventListener("input", draw); draw();
+    });
+    main.querySelectorAll(".neon-turn").forEach(function (f) {
+      var r = f.querySelector(".nt-r"), g = f.querySelector(".nt-g"), t = f.querySelector(".nt-t");
+      function draw() { var a = +r.value; g.setAttribute("transform", "rotate(" + a + " " + g.getAttribute("data-cx") + " " + g.getAttribute("data-cy") + ")"); f.querySelector(".nt-v").textContent = String(a).replace(".", ",") + "°"; t.textContent = a < 0.5 ? t.getAttribute("data-a") : t.getAttribute("data-b"); }
+      r.addEventListener("input", draw); draw();
     });
     main.querySelectorAll(".night-slider").forEach(function (f) {
       var r = f.querySelector(".ns-r"), ims = [].slice.call(f.querySelectorAll(".ns-i")), l = f.querySelector(".ns-l"), tx = f.querySelector(".ns-t"), items = null;
