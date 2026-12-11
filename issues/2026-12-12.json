@@ -2517,9 +2517,15 @@
   ],
   [
    [
-    4,
+    2,
     [
      "helios"
+    ]
+   ],
+   [
+    2,
+    [
+     "holzer"
     ]
    ]
   ],
@@ -2549,23 +2555,13 @@
   ],
   [
    [
-    4,
-    [
-     "holzer"
-    ]
-   ]
-  ],
-  [
-   [
-    4,
+    2,
     [
      "dvortsovaya"
     ]
-   ]
-  ],
-  [
+   ],
    [
-    4,
+    2,
     [
      "irkutsk"
     ]
@@ -2581,15 +2577,13 @@
   ],
   [
    [
-    4,
+    2,
     [
      "atlas"
     ]
-   ]
-  ],
-  [
+   ],
    [
-    4,
+    2,
     [
      "lightspace"
     ]
@@ -2597,31 +2591,13 @@
   ],
   [
    [
-    4,
+    2,
     [
      "idia"
     ]
-   ]
-  ],
-  [
+   ],
    [
-    4,
-    [
-     "abalon"
-    ]
-   ]
-  ],
-  [
-   [
-    4,
-    [
-     "genesis"
-    ]
-   ]
-  ],
-  [
-   [
-    4,
+    2,
     [
      "concave"
     ]
@@ -2631,28 +2607,138 @@
    [
     4,
     [
-     "read"
+     "abalon",
+     "genesis"
     ]
    ]
   ],
   [
    [
-    4,
+    3,
+    [
+     "read",
+     "_end"
+    ]
+   ],
+   [
+    1,
     [
      "itogi"
-    ]
-   ]
-  ],
-  [
-   [
-    4,
-    [
-     "_end"
     ]
    ]
   ]
  ],
  "print_hero_cols": 3,
  "print_front_paras": 2,
- "print_front_flow": 2
+ "print_front_flow": 2,
+ "print_widths": {
+  "wright": 2,
+  "lampa": 2,
+  "guggenheim": 2,
+  "gazometro": 2,
+  "pulsations": 2,
+  "moons": 2,
+  "morellet": 2,
+  "devlin": 2,
+  "helios": 2,
+  "holzer": 2,
+  "dvortsovaya": 2
+ },
+ "print_skip": [
+  "wright-2",
+  "holzer-02",
+  "morellet-drac-1",
+  "pulsations-2",
+  "gazometro-3",
+  "idia-2"
+ ],
+ "print_spans": {
+  "kuindzhi-night": 2,
+  "il-kuindzhi": 2,
+  "il-lampa": 2,
+  "il-wright": 2,
+  "gazometro-1": 2,
+  "il-gazometro": 2,
+  "gazometro-2": 1,
+  "helios-1": 1,
+  "il-helios": 1,
+  "holzer-01": 2,
+  "il-moons": 2,
+  "il-morellet": 2,
+  "pulsations-3": 2,
+  "dvortsovaya-2": 1,
+  "dvortsovaya-5": 1,
+  "irkutsk-2": 2,
+  "devlin-5": 2,
+  "idia-1": 2,
+  "genesis-1": 1,
+  "abalon-1": 1,
+  "concave-1": 1,
+  "il-spec-abalon": 1,
+  "il-spec-concave": 2,
+  "il-spec-idia": 1,
+  "il-spec-genesis": 1,
+  "guggenheim-6": 1
+ },
+ "print_ratio": {
+  "irkutsk-2": 1.09,
+  "atlas-6": 1.1,
+  "atlas-4": 1.1,
+  "atlas-1": 1.05,
+  "abalon-1": 0.94,
+  "wright-3": 0.9,
+  "guggenheim-5": 1.0,
+  "guggenheim-6": 1.0,
+  "dvortsovaya-2": 0.9,
+  "dvortsovaya-5": 0.9,
+  "pulsations-3": 1.05,
+  "read-1": 0.94,
+  "read-2": 0.96,
+  "read-3": 0.94,
+  "devlin-5": 0.97,
+  "gazometro-2": 0.92,
+  "helios-1": 0.9,
+  "helios-2": 0.9,
+  "holzer-01": 1.1,
+  "concave-1": 0.9,
+  "concave-2": 0.9,
+  "abalon-2": 0.9,
+  "idia-1": 0.9,
+  "morellet-egarement-1": 0.94,
+  "morellet-rythmes-1": 0.94,
+  "devlin-2": 0.96,
+  "guggenheim-1": 0.92,
+  "kuindzhi-bp2": 1.0,
+  "genesis-1": 0.9,
+  "genesis-3": 0.9
+ },
+ "print_last": [
+  "kuindzhi-bp2",
+  "il-spec-concave"
+ ],
+ "print_caps": {
+  "il-topo": "Световая топография: один двор, три способа освещения.",
+  "lightspace-1": "Обложка «Light, Space and Place»."
+ },
+ "print_pad": {
+  "genesis": 2
+ },
+ "print_shrink": {
+  "concave": {
+   "0": 6
+  },
+  "gazometro": {
+   "0": 5
+  },
+  "holzer": {
+   "0": 14,
+   "1": 14
+  },
+  "idia": {
+   "0": 4
+  }
+ },
+ "print_cols": {
+  "helios-2": 1
+ }
 }
