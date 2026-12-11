@@ -6,7 +6,18 @@
 <link rel="alternate" type="application/rss+xml" title="_светопроба weekly" href="https://svetoproba.com/feed.xml"><meta property="og:title" content="_светопроба weekly № 7: Свет искусства и свет как искусство"><meta property="og:description" content="Как свет открывает картину, скульптуру и зал и как сам становится материалом художника.">
 <meta property="og:image" content="https://svetoproba.com/cover-2026-12-12.jpg"><meta property="og:url" content="https://svetoproba.com/#2026-12-12">
 <meta name="twitter:card" content="summary_large_image">
-<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}/* ползунки на смартфоне (Павел, 11.12.2026: «ползунок не двигается, свайпается вся картинка»): полоса касания 44 px, крупный бегунок,
+   пройденная часть подкрашена; палец ведёт бегунок с любого места полосы, вертикальная прокрутка страницы сохраняется */
+@media screen {
+  .anim input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 6px 0 2px; padding: 0; background: transparent; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+  .anim input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--p, 0%), var(--hair) var(--p, 0%)); }
+  .anim input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--hair); }
+  .anim input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+  .anim input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); box-shadow: 0 1px 5px rgba(0,0,0,.3); }
+  .anim input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); box-shadow: 0 1px 5px rgba(0,0,0,.3); }
+  .anim input[type=range].rng-on::-webkit-slider-thumb { transform: scale(1.15); }
+}
+</style>
 </head><body><script>document.documentElement.lang = "ru";</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>_светопроба weekly</title>
@@ -1600,6 +1611,7 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
     });
     if (PRINT) main.querySelectorAll("img[loading]").forEach(function (im) { im.loading = "eager"; });
     setupPdf(issue);
+    setupRanges(main);
     // большой материал: колонка с заголовком рядом с высоким снимком добирается первыми абзацами, чтобы под ней не было пустоты
     function fillFeatures() {
       if (PRINT || window.innerWidth < 900) return;
@@ -2051,6 +2063,35 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
         if (seen[k] === need[k]) { if (statHit("read." + date + "." + k)) statRaw("rd." + statNow().d); }
       });
     }, 1000);
+  }
+  /* ползунки на смартфоне (Павел, 11.12.2026): палец ведёт бегунок с любого места полосы. Касание с горизонтальным движением
+     забирает ползунок, вертикальное уходит в прокрутку страницы; короткое касание ставит бегунок в точку касания */
+  function setupRanges(root) {
+    function paint(i) { var lo = +i.min || 0, hi = +i.max || 100; i.style.setProperty("--p", ((+i.value - lo) / ((hi - lo) || 1) * 100) + "%"); }
+    function setAt(i, x) {
+      var rc = i.getBoundingClientRect(), lo = +i.min || 0, hi = +i.max || 100, st = +i.step || 1, pad = 15;
+      var f = Math.max(0, Math.min(1, (x - rc.left - pad) / Math.max(1, rc.width - 2 * pad)));
+      var v = Math.round((lo + f * (hi - lo)) / st) * st; v = Math.max(lo, Math.min(hi, +v.toFixed(4)));
+      if (+i.value !== v) { i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); i.dispatchEvent(new Event("change", { bubbles: true })); }
+    }
+    root.querySelectorAll(".anim input[type=range]").forEach(function (i) {
+      if (i.dataset.rng) return; i.dataset.rng = "1"; paint(i);
+      i.addEventListener("input", function () { paint(i); });
+      var s = null;
+      i.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") return; s = { x: e.clientX, y: e.clientY, id: e.pointerId, go: false, v: i.value }; });
+      i.addEventListener("pointermove", function (e) {
+        if (!s || e.pointerId !== s.id) return;
+        if (!s.go) {
+          var dx = Math.abs(e.clientX - s.x), dy = Math.abs(e.clientY - s.y);
+          if (dx < 4 && dy < 4) return;
+          if (dy > dx) { if (i.value !== s.v) { i.value = s.v; i.dispatchEvent(new Event("input", { bubbles: true })); } s = null; return; }  // прокрутка страницы не сдвигает бегунок
+          s.go = true; i.classList.add("rng-on"); try { i.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        e.preventDefault(); setAt(i, e.clientX);
+      });
+      function end(e) { if (!s || e.pointerId !== s.id) return; if (!s.go && e.type === "pointerup") setAt(i, e.clientX); s = null; i.classList.remove("rng-on"); }
+      i.addEventListener("pointerup", end); i.addEventListener("pointercancel", end);
+    });
   }
   function setupPdf(issue) {
     // кнопка вверху у навигации и такая же справа в выходных данных внизу
