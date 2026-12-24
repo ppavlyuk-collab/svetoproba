@@ -210,6 +210,11 @@ figcaption, .sources, .digest p, .video .vs { overflow-wrap: anywhere; }
 .ed-top { max-width: 900px; padding: 22px 0 6px; }
 .ed-top .ed-note { margin-bottom: 0; }
 .theme-head { border-top: 5px solid var(--ink); margin-top: 18px; padding-top: 12px; font: 900 clamp(1.6rem, 4.2vw, 2.6rem)/1.05 var(--font-head); }
+.theme-head.theme-big { padding-top: 18px; margin-bottom: 40px; }
+.theme-big .tb-k { display: block; font: 700 .82rem/1.2 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--mark); margin-bottom: 10px; }
+.theme-big .tb-t { font: 900 clamp(3.4rem, 13vw, 10rem)/.92 var(--font-head); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.theme-big .tb-d { font: italic 400 clamp(1.15rem, 2.2vw, 1.7rem)/1.35 var(--font-head); margin: 18px 0 0; max-width: 44em; }
+.has-theme .lead h3.hl { font-size: clamp(1.7rem, 3.4vw, 2.7rem) !important; line-height: 1.1; }
 .theme-rest { margin-top: 88px; border-top: 1px solid var(--hair); padding-top: 56px; }
 .stories > article + article, .stories > article + .notes { border-top: 1px solid var(--hair); padding-top: 56px; }
 .notes { display: grid; grid-template-columns: 1fr; gap: 64px 0; }
@@ -441,6 +446,10 @@ td:first-child { font-weight: 700; white-space: nowrap; }
 .np-kicker { font: 700 7.4pt var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--mark); margin-bottom: 1mm; }
 .np-kicker span { color: #6b6559; font-weight: 400; margin-left: 2mm; }
 .np-lead h1 { font: 900 46pt/0.98 var(--font-head); letter-spacing: -.01em; margin: 0 0 6mm; text-wrap: balance; }
+.np-lead h1.np-theme { font-size: 138pt; line-height: .9; margin: 0 0 4mm -1.5mm; white-space: nowrap; letter-spacing: -.02em; }
+.np-theme-dek { font: italic 400 15pt/1.3 var(--font-head); color: #2f2c27; margin: 0 0 6mm; }
+.np-lead-t { font: 900 21pt/1.05 var(--font-head); margin: 0 0 3mm; text-wrap: balance; }
+.has-theme-p .np-dek, .np-theme-dek { hyphens: manual; -webkit-hyphens: manual; }
 .np-dek { font: italic 400 13pt/1.3 var(--font-head); color: #2f2c27; margin: 0 0 3mm; }
 .np figure { margin: 0 0 3mm; break-inside: avoid; }
 .np figure img { display: block; width: 100%; height: auto; }
@@ -1348,6 +1357,8 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
     })(pages);
     return n;
   }
+  // с № 9 (Павел, 25.12.2026: «тема номера должна быть крупна, а не тема первого материала») самый крупный набор первой полосы: тема; прошлые номера не меняются
+  function themeBig(issue) { return !!issue.theme && issue.date >= "2026-12-26"; }
   function folio(issue, p) { return '<div class="folio">стр. ' + p.no + "</div>"; }
   function pageHtml(issue, p, pages) {
     if (p.id === "front") {
@@ -1371,7 +1382,7 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
       var ed = '<div class="ed-note"><img src="img/editor.jpg" alt="Павел Яковлев-Павлюк"><div><p class="who">От редакции</p><p>' + esc(issue.editor_note || "") + '</p><span class="sign">Павел Яковлев-Павлюк</span><span class="sign rt">' + readLine(issue) + '</span></div></div>';
       var main1 = "<div>" + lead.map(storyHtml).join("") + (rest.length ? '<div class="stories theme-rest">' + rest.map(storyHtml).join("") + "</div>" : "") + "</div>";
       var side = "<aside>" + idx + "</aside>";
-      return '<section class="page" id="p1"><div class="wrap">' + folio(issue, p) + (PRINT ? "" : '<div class="ed-top">' + ed + "</div>") + (p.title && p.title !== "Первая полоса" ? '<div class="theme-head">' + esc(p.title) + "</div>" : "") + '<div class="front">' + (PRINT ? side + main1 : main1 + side) + "</div></div></section>";
+      return '<section class="page' + (themeBig(issue) ? " has-theme" : "") + '" id="p1"><div class="wrap">' + folio(issue, p) + (PRINT ? "" : '<div class="ed-top">' + ed + "</div>") + (themeBig(issue) && !PRINT ? '<div class="theme-head theme-big"><span class="tb-k">Тема номера</span><h2 class="tb-t">' + esc(issue.theme) + "</h2>" + (issue.theme_dek ? '<p class="tb-d">' + esc(issue.theme_dek) + "</p>" : "") + "</div>" : p.title && p.title !== "Первая полоса" ? '<div class="theme-head">' + esc(p.title) + "</div>" : "") + '<div class="front">' + (PRINT ? side + main1 : main1 + side) + "</div></div></section>";
     }
     p.stories.forEach(function (s) { s._sec = p.title || ""; });
     var big = p.stories.filter(function (s) { return s.kind !== "note"; }), notes = p.stories.filter(function (s) { return s.kind === "note"; });
@@ -1477,7 +1488,7 @@ tbody tr:first-child > td { border-top: 1px solid var(--hair); }
       '<div class="np-imprint"><span>№ ' + issue.no + " " + DOT + " " + esc(wd) + ", " + longDate(issue.date) + "</span><span>Личная газета Павла Яковлева-Павлюка, архитектора по свету, преподавателя, продюсера, консультанта</span><span>Выходит по субботам</span></div>" +
       // содержание с номерами страниц PDF: сборщик передаёт print_toc после вёрстки (Павел, 14.11.2026)
       (issue.print_toc && issue.print_toc.length ? '<div class="np-toc"><b>В номере</b>' + issue.print_toc.map(function (x) { return "<span>" + esc(x.t) + " <i>" + esc(String(x.p)) + "</i></span>"; }).join("") + "</div>" : "") + "</div>" +
-      '<div class="np-lead"><div class="np-top">' + edNote + '<div class="np-top-head"><div class="np-kicker">' + esc(pages[0].id === "front" && pages[0].title !== "Первая полоса" ? pages[0].title : lead.rubric) + "<span>" + esc(lead.rubric) + "</span></div><h1>" + esc(lead.title) + "</h1></div></div>" + '<div class="np-front' + (issue.print_hero_cols === 2 ? ' hero2' : '') + '"><div class="np-hero">' + (lead.print_image ? figureHtml(lead.print_image) : visualHtml(lead)).replace('loading="lazy"', 'loading="eager"') + '</div><div class="np-side">' + (lead.dek ? '<p class="np-dek">' + esc(lead.dek) + "</p>" : "") + sideStats + '<div class="np-side-text">' + sideText + "</div></div>" + (frontText ? '<div class="np-front-text">' + frontText + "</div>" : "") + "</div></div>" +
+      '<div class="np-lead' + (themeBig(issue) ? " has-theme-p" : "") + '"><div class="np-top">' + edNote + '<div class="np-top-head">' + (themeBig(issue) ? '<div class="np-kicker">Тема номера</div><h1 class="np-theme">' + esc(issue.theme) + '</h1><p class="np-theme-dek">' + esc(issue.theme_dek || "") + "</p></div></div>" : '<div class="np-kicker">' + esc(pages[0].id === "front" && pages[0].title !== "Первая полоса" ? pages[0].title : lead.rubric) + "<span>" + esc(lead.rubric) + "</span></div><h1>" + esc(lead.title) + "</h1></div></div>") + '<div class="np-front' + (issue.print_hero_cols === 2 ? ' hero2' : '') + '"><div class="np-hero">' + (lead.print_image ? figureHtml(lead.print_image) : visualHtml(lead)).replace('loading="lazy"', 'loading="eager"') + '</div><div class="np-side">' + (themeBig(issue) ? '<div class="np-kicker"><span style="margin-left:0">' + esc(lead.rubric) + '</span></div><h2 class="np-lead-t">' + esc(lead.title) + "</h2>" : "") + (lead.dek ? '<p class="np-dek">' + esc(lead.dek) + "</p>" : "") + (themeBig(issue) ? "" : sideStats) + '<div class="np-side-text">' + sideText + "</div></div>" + (frontText ? '<div class="np-front-text">' + frontText + "</div>" : "") + "</div></div>" +
       '<div class="np-flow' + (frontText ? ' np-newpage' : '') + '">' + flow + "</div></div>";
     var main = document.getElementById("issue"); main.innerHTML = html;
     main.querySelectorAll("img[loading]").forEach(function (im) { im.loading = "eager"; });
