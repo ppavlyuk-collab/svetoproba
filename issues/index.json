@@ -3,6 +3,14 @@
  "timezone": "Europe/Moscow",
  "issues": [
   {
+   "date": "2026-12-26",
+   "no": 9,
+   "publish_at": "2026-12-26T10:30:00+03:00",
+   "lead": "Свет сцены",
+   "cover": "img/2026-12-26/gars-23.webp",
+   "theme": "Свет сцены"
+  },
+  {
    "date": "2026-12-19",
    "no": 8,
    "publish_at": "2026-12-19T10:30:00+03:00",
